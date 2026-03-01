@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Design System Colors */
+    --background: 222 47% 11%; /* #0F172A */
+    --foreground: 210 40% 98%; /* #F8FAFC */
+
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 13%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%; /* #2563EB */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 168 84% 40%; /* #14B8A6 */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 47% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 168 84% 40%; /* #14B8A6 */
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%; /* #EF4444 */
+    --destructive-foreground: 210 40% 98%;
+
+    /* Confidence/Mastery Colors */
+    --high-mastery: 142 71% 45%; /* #22C55E */
+    --medium-confidence: 38 92% 50%; /* #F59E0B */
+    --low-confidence: 0 84% 60%; /* #EF4444 */
+
+    --border: 222 47% 20%;
+    --input: 222 47% 20%;
+    --ring: 217 91% 60%;
+
+    /* Spacing & Radius per Design System */
+    --radius: 1rem; /* 16px for cards */
+    --radius-button: 0.625rem; /* 10px for buttons */
+    --spacing-unit: 0.5rem; /* 8px spacing system */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1 {
+    @apply text-[40px] font-bold;
+  }
+  h2 {
+    @apply text-[32px] font-semibold;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-2xl border border-white/15;
+  }
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+  }
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+  }
+  .glow-success {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+  }
+  .glow-danger {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+  }
+  .glow-warning {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+  .cognito-gradient {
+    @apply bg-gradient-to-br from-primary via-primary/80 to-secondary;
+  }
+  /* Soft shadows for design system */
+  .shadow-soft {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  }
+  .shadow-soft-lg {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  /* Animated progress bar */
+  .progress-animated {
+    @apply transition-all duration-700 ease-out;
+  }
+  /* Tooltip styles */
+  .tooltip {
+    @apply absolute z-50 px-3 py-2 text-sm bg-card border border-border rounded-lg shadow-soft opacity-0 invisible transition-all duration-200;
+  }
+  .tooltip-visible {
+    @apply opacity-100 visible;
+  }
+}
+
+/* Custom scrollbar with design system colors */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* React Flow custom styles with design system */
+.react-flow__background {
+  background-color: #0F172A !important;
+}
+.react-flow__minimap {
+  background-color: #1E293B !important;
+  border-radius: 1rem;
+  border: 1px solid hsl(222 47% 20%);
+}
+.react-flow__controls {
+  border-radius: 0.625rem;
+  border: 1px solid hsl(222 47% 20%);
+  overflow: hidden;
+}
+.react-flow__controls button {
+  background-color: hsl(240 10% 8%) !important;
+  border-color: hsl(240 10% 18%) !important;
+  color: hsl(0 0% 95%) !important;
+}
+.react-flow__controls button:hover {
+  background-color: hsl(240 10% 15%) !important;
+}
